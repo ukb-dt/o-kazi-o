@@ -47,23 +47,23 @@ Every household, firm, or government is a *thermodynamic and informational syste
 
 In the mathematical framing on that page:
 
-[
+$$
 (E, x) \rightarrow E(t|x) + \epsilon \rightarrow \frac{dE_x}{dt} \rightarrow \frac{d\bar{E}*x}{dt} \pm \frac{d^2E_x}{dt^2} \rightarrow \int E_x,dt + \epsilon*{xt} + C_x
-]
+$$
 
-you can think of (E(t|x)) as your *state of resources or energy* given context (x) (which encodes environment or structure). The derivatives describe rates of flow (production, consumption, adaptation), while the integral reconstructs accumulated performance or health over time.
+you can think of $E(t|x)$ as your *state of resources or energy* given context $x$ (which encodes environment or structure). The derivatives describe rates of flow (production, consumption, adaptation), while the integral reconstructs accumulated performance or health over time.
 
 So, modeling inflows/outflows formally could look like this:
 
-[
+$$
 \frac{dE_x}{dt} = I_x(t) - O_x(t) + \epsilon_x
-]
+$$
 
 Where:
 
-* (I_x(t)) = inflows (energy, income, supplies, signals)
-* (O_x(t)) = outflows (expenditures, waste, emissions, outputs)
-* (\epsilon_x) = stochastic term: inefficiencies, shocks, or measurement noise
+* $I_x(t)$ = inflows (energy, income, supplies, signals)
+* $O_x(t)$ = outflows (expenditures, waste, emissions, outputs)
+* $\epsilon_x$ = stochastic term: inefficiencies, shocks, or measurement noise
 
 Over time, the *integral* of that equation yields the **net systemic accumulation or depletion**, analogous to household wealth, firm capital, or state legitimacy.
 
@@ -110,11 +110,11 @@ Every household has:
 These interact continuously with the environment (ecosystem, market, polity).
 In differential form:
 
-[
+$$
 \frac{dE_h}{dt} = I_h(t) - O_h(t) + \epsilon_h(t)
-]
+$$
 
-where (E_h) is the household’s energy or resource state.
+where $E_h$ is the household’s energy or resource state.
 
 ---
 
@@ -154,14 +154,16 @@ Each arrow represents an exchange channel: energy, goods, time, information.
 ### 3. Dynamics of Sustainability
 
 Define a **viability ratio**:
-[
-V_h = \frac{\int I_h(t),dt}{\int O_h(t),dt}
-]
-If (V_h > 1), the household is accumulating reserves;
-if (V_h = 1), it’s stable;
-if (V_h < 1), it’s depleting (unsustainable).
 
-Noise ((\epsilon_h)) represents variability—illness, job loss, social shocks. The household’s *resilience* is proportional to its buffer (savings, social support) and adaptive capacity (learning rate, flexibility of expenditure).
+$$
+V_h = \frac{\int I_h(t),dt}{\int O_h(t),dt}
+$$
+
+If $V_h > 1$, the household is accumulating reserves;
+if $V_h = 1$, it’s stable;
+if $V_h < 1$, it’s depleting (unsustainable).
+
+Noise $(\epsilon_h)$ represents variability—illness, job loss, social shocks. The household’s *resilience* is proportional to its buffer (savings, social support) and adaptive capacity (learning rate, flexibility of expenditure).
 
 ---
 
@@ -183,9 +185,9 @@ Each system maintains homeostasis by regulating those flows with feedback loops 
 In the digital twin, you’d represent:
 
 * Each *node* (household, firm, ministry) as a differential agent obeying
-  (\frac{dE_i}{dt} = I_i - O_i + \epsilon_i)
+  $\frac{dE_i}{dt} = I_i - O_i + \epsilon_i$
 * Each *edge* as a flow function (e.g., trade, data exchange, energy transmission)
-* Feedback loops adjusting (I) and (O) based on sensed environment ((x))
+* Feedback loops adjusting $I$ and $O$ based on sensed environment ($x$)
 
 This gives you a **living thermodynamic map of the economy**, a computational metabolism that breathes data instead of oxygen.
 
@@ -200,25 +202,27 @@ Excellent. Let’s build this out systematically — a **simulation-ready flow n
 
 ### 1. Core System Dynamics
 
-Every node (i \in {H, F, G}) — household, firm, government — obeys:
+Every node $i \in {H, F, G}$ — household, firm, government — obeys:
 
-[
+$$
 \frac{dE_i}{dt} = I_i(t) - O_i(t) + \epsilon_i(t)
-]
+$$
 
-where (E_i) is the internal energy or capital stock (economic, social, informational).
+where $E_i$ is the internal energy or capital stock (economic, social, informational).
 Each term decomposes into explicit flows:
 
-[
+$$
 I_i(t) = \sum_{j} F_{ji}(t), \quad O_i(t) = \sum_{k} F_{ik}(t)
-]
+$$
 
 That is: inflows equal all transfers *into* the node; outflows all transfers *out*.
 
 So the full system is governed by **flow conservation**:
-[
+
+$$
 \sum_i \frac{dE_i}{dt} = \sum_i \epsilon_i(t)
-]
+$$
+
 No creation or destruction of energy/value except by noise (innovation, loss, externality).
 
 ---
@@ -229,18 +233,18 @@ Let’s define the canonical triad of exchanges:
 
 1. **Household ↔ Firm**
 
-   * (F_{HF}): labor, consumption demand
-   * (F_{FH}): wages, goods, services
+   * $F_{HF}$: labor, consumption demand
+   * $F_{FH}$: wages, goods, services
 
 2. **Firm ↔ Government**
 
-   * (F_{FG}): taxes, compliance data
-   * (F_{GF}): infrastructure, contracts, subsidies
+   * $F_{FG}$: taxes, compliance data
+   * $F_{GF}$: infrastructure, contracts, subsidies
 
 3. **Government ↔ Household**
 
-   * (F_{GH}): transfers, services, regulation
-   * (F_{HG}): taxes, votes, legitimacy
+   * $F_{GH}$: transfers, services, regulation
+   * $F_{HG}$: taxes, votes, legitimacy
 
 External environment (ecology, global trade) adds (F_{iE}) and (F_{Ei}).
 
@@ -270,19 +274,20 @@ Each arrow is a vector of flows — energy, money, legitimacy, or information �
 
 Let’s model them explicitly in continuous time:
 
-[
+$$
 \begin{aligned}
 \frac{dE_H}{dt} &= F_{FH} + F_{GH} + F_{EH} - (F_{HF} + F_{HG} + F_{HE}) + \epsilon_H \
 \frac{dE_F}{dt} &= F_{HF} + F_{GF} + F_{EF} - (F_{FH} + F_{FG} + F_{FE}) + \epsilon_F \
 \frac{dE_G}{dt} &= F_{HG} + F_{FG} + F_{EG} - (F_{GH} + F_{GF} + F_{GE}) + \epsilon_G
 \end{aligned}
-]
+$$
 
-You can later make each (F_{ij}) a *function of stocks and feedbacks*, e.g.:
+You can later make each $F_{ij}$ a *function of stocks and feedbacks*, e.g.:
 
-[
+$$
 F_{FH} = \alpha_H \cdot E_F, \quad F_{HF} = \beta_F \cdot E_H,
-]
+$$
+
 so the flows depend on capacity and policy — like metabolism responding to nutrient concentration.
 
 ---
@@ -303,20 +308,22 @@ so the flows depend on capacity and policy — like metabolism responding to nut
 
 A system (i) is *locally sustainable* when:
 
-[
+$$
 \frac{1}{T}\int_0^T (I_i - O_i) dt \geq 0
-]
+$$
+
 and *globally sustainable* when:
 
-[
+$$
 \sum_i \frac{1}{T}\int_0^T (I_i - O_i) dt = 0
-]
+$$
+
 (balanced metabolism—no unaccounted extraction or accumulation).
 
 This naturally lends itself to **digital twin feedback control**:
 
 * Sensors feed real inflow/outflow data.
-* AI modules estimate (\frac{dE_i}{dt}) and predict sustainability margins.
+* AI modules estimate $\frac{dE_i}{dt}$ and predict sustainability margins.
 * Control policies adjust flows (e.g. subsidies, savings rates) to stabilize (E_i).
 
 ---
@@ -326,7 +333,7 @@ This naturally lends itself to **digital twin feedback control**:
 I can:
 
 1. Generate a **graphical systems diagram** (digital twin blueprint) showing these interlinked flows, or
-2. Write **simulation pseudocode / differential model** (Python-ready) to numerically evolve (E_H, E_F, E_G) over time, with tunable parameters for inflow/outflow responsiveness and noise.
+2. Write **simulation pseudocode / differential model** (Python-ready) to numerically evolve $E_H, E_F, E_G$ over time, with tunable parameters for inflow/outflow responsiveness and noise.
 
 Which direction would you like to take next — **visual diagram** or **simulation equations/code**?
 
@@ -382,13 +389,13 @@ Here’s the conceptual system — a self-sustaining triad exchanging energy, va
                     └────────────────────┘
 ```
 
-Each arrow is a *flow function* (F_{ij}(t)). The whole diagram breathes like a living organism — inflows, outflows, feedback, and adaptation.
+Each arrow is a *flow function* $F_{ij}(t)$. The whole diagram breathes like a living organism — inflows, outflows, feedback, and adaptation.
 
 ---
 
 ## 2. Simulation Model (Python-ready pseudocode)
 
-We’ll simulate energy/capital stocks (E_H, E_F, E_G) with simple linear feedbacks.
+We’ll simulate energy/capital stocks $E_H, E_F, E_G$ with simple linear feedbacks.
 
 ```python
 import numpy as np
@@ -464,13 +471,13 @@ plt.show()
 ### 3. Extension Hooks for Your Digital Twin
 
 1. **Add environmental coupling**
-   Add (E_E) (ecosystem) and make inflows (I_i) dependent on resource extraction or emissions feedback.
+   Add $E_E$ (ecosystem) and make inflows $I_i$ dependent on resource extraction or emissions feedback.
 
 2. **Introduce decision agents**
-   Plug in Agentic AI modules to modulate (F_{ij}) as functions of perceived risk or reward.
+   Plug in Agentic AI modules to modulate $F_{ij}$ as functions of perceived risk or reward.
 
 3. **Integrate uncertainty envelope**
-   Add the (\pm \sqrt{d^2E_x/dt^2}) term to simulate volatility-driven divergence paths.
+   Add the $\pm \sqrt{d^2E_x/dt^2}$ term to simulate volatility-driven divergence paths.
 
 ---
 
